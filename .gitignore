@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Large ML/model directories
+backend/doctr-main/
+backend/venv/
+ml_pipeline/receipt_parser_model/
+
+# Environment
+
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+*.pyc
+__pycache__/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Large data files
+data/creditcard.csv
+
+# Misc

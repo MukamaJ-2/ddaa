@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniGuard Wallet - AI-Driven Personal Finance Poster (A0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: 1189mm 841mm; margin: 0; }
+    :root {
+      --bg: #ffffff;
+      --card: #f8fafc;
+      --accent: #0d9488;
+      --accent-dim: #0f766e;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --header-bg: #0d9488;
+      --header-text: #ffffff;
+      /* A0 landscape: 1189mm × 841mm */
+      --poster-w: 1189mm;
+      --poster-h: 841mm;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: auto; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 1rem;
+      line-height: 1.4;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    @media screen {
+      .poster { transform: scale(0.28); transform-origin: top center; }
+    }
+    .poster {
+      width: var(--poster-w);
+      min-height: var(--poster-h);
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    /* Header - teal band like sample poster */
+    .header {
+      background: linear-gradient(135deg, #0f766e 0%, var(--header-bg) 50%, #14b8a6 100%);
+      padding: 2.5rem 3rem;
+      text-align: center;
+      position: relative;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5L35 20h15l-12 10 5 15-13-9-13 9 5-15L10 20h15z' fill='rgba(255,255,255,0.12)'/%3E%3C/svg%3E");
+      opacity: 0.6;
+    }
+    .header-content { position: relative; z-index: 1; }
+    .header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      color: var(--header-text);
+      letter-spacing: -0.03em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .header .tagline {
+      font-size: 1.8rem;
+      color: rgba(255,255,255,0.95);
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+    .header .tagline-sub {
+      font-size: 1.4rem;
+      color: rgba(255,255,255,0.9);
+      margin-top: 0.3rem;
+      font-style: italic;
+    }
+    /* Main grid - 3 columns for A0 landscape */
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-auto-rows: auto;
+      gap: 1.8rem;
+      padding: 2rem 3rem;
+      flex: 1;
+    }
+    .section {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+    }
+    .section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .section h2 svg { color: var(--accent); }
+    .section p, .section li {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+    .section ul { padding-left: 1.5rem; }
+    .section li { margin-bottom: 0.4rem; }
+    .highlight { color: var(--text) !important; font-weight: 600; }
+    /* Column spans */
+    .col-2 { grid-column: span 2; }
+    .col-3 { grid-column: span 3; }
+    /* Feature cards with icons */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .feature-card {
+      background: rgba(13,148,136,0.06);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 1rem;
+    }
+    .feature-card .icon { flex-shrink: 0; width: 2.2rem; height: 2.2rem; color: var(--accent); }
+    .feature-card .icon svg { width: 100%; height: 100%; }
+    .feature-card strong { color: var(--accent); display: block; margin-bottom: 0.2rem; font-size: 1.05rem; }
+    /* Architecture diagram - visual */
+    .arch-flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+    .arch-node {
+      background: linear-gradient(145deg, rgba(13,148,136,0.12) 0%, rgba(13,148,136,0.04) 100%);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      flex: 1;
+      min-width: 140px;
+    }
+    .arch-node .icon-wrap { margin-bottom: 0.5rem; }
+    .arch-node .icon-wrap svg { width: 2.5rem; height: 2.5rem; }
+    .arch-node strong { color: var(--accent); font-size: 1rem; display: block; }
+    .arch-node span { font-size: 0.85rem; color: var(--text-muted); }
+    .arch-arrow {
+      flex-shrink: 0;
+      color: var(--accent);
+      font-size: 1.8rem;
+      font-weight: 300;
+    }
+    /* SDG badges */
+    .sdg-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.8rem;
+    }
+    .sdg-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(13,148,136,0.1);
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .sdg-badge .num { background: var(--accent); color: #ffffff; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+    /* Progress visual */
+    .progress-visual {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .progress-bar-wrap {
+      flex: 1;
+      background: #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 1.8rem;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+      border-radius: 8px;
+      width: 75%;
+    }
+    .progress-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 5rem;
+    }
+    /* Dashboard mockup illustration */
+    .dashboard-mockup {
+      background: #f1f5f9;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-top: 0.8rem;
+    }
+    .mockup-header {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .mockup-dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; }
+    .mockup-dot:nth-child(1) { background: #ef4444; }
+    .mockup-dot:nth-child(2) { background: #f59e0b; }
+    .mockup-dot:nth-child(3) { background: var(--accent); }
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 0.6rem;
+    }
+    .mockup-block {
+      background: rgba(13,148,136,0.15);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      height: 2.5rem;
+    }
+    .mockup-block.tall { height: 4rem; grid-row: span 2; }
+    .mockup-block.wide { grid-column: span 2; height: 1.8rem; }
+    /* Authors */
+    .authors {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 0.8rem;
+    }
+    .author {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      padding: 0.5rem 1rem;
+      background: rgba(13,148,136,0.08);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .footer {
+      background: var(--card);
+      border-top: 2px solid var(--border);
+      padding: 1.2rem 3rem;
+      font-size: 1rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    /* Icons - inline SVG */
+    .icon-wallet { color: var(--accent); }
+    .icon-chart { color: var(--accent); }
+    .icon-receipt { color: var(--accent); }
+    .icon-brain { color: var(--accent); }
+    .icon-trophy { color: var(--accent); }
+    /* Print - light theme is already print-friendly */
+    @media print {
+      body { padding: 0; display: block; background: #fff; }
+      .poster { box-shadow: none; transform: none !important; }
+      .section { break-inside: avoid; }
+      .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <header class="header">
+      <div class="header-content">
+        <h1>UNIGUARD WALLET</h1>
+        <p class="tagline">AI-Driven Personal Budgeting and Financial Literacy Enhancement for University Students</p>
+        <p class="tagline-sub">"Turning Pocket Money into Smart Money"</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Col 1 -->
+      <section class="section">
+        <h2>
+          <svg class="icon-wallet" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+          Abstract
+        </h2>
+        <p>Financial illiteracy and poor budgeting habits among youth remain persistent global challenges. UniGuard Wallet is an AI-powered personal finance system that helps university students manage money better. The system delivers smart budgeting, real-time tracking, AI receipt scanning (DocTR OCR), predictive analytics, and gamified financial literacy—all fully implemented.</p>
+      </section>
+
+      <section class="section">
+        <h2>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Problem Statement
+        </h2>
+        <p>University students face severe financial challenges: low financial literacy (34–38% of Ugandans—S&P Global FinLit 2015), poor budgeting habits, and dependence on irregular income. This leads to impulse spending, debt, stress, and academic underperformance.</p>
+      </section>
+
+      <section class="section">
+        <h2>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+          Objectives
+        </h2>
+        <ul>
+          <li>Smart budgeting tool tailored to students (Web App)</li>
+          <li>AI-driven budget optimisation and overspending prediction</li>
+          <li>Interactive financial literacy gamification</li>
+          <li>Secure system with AI receipt scanning</li>
+        </ul>
+      </section>
+
+      <!-- Col 2 - Implemented Features -->
+      <section class="section col-2">
+        <h2>
+          <svg class="icon-chart" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          Implemented Features
+        </h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/></svg></span>
+            <div><strong>Dashboard</strong> Wallet Hub, quick stats, financial wellness score, recent transactions</div>
+          </div>
+          <div class="feature-card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <div><strong>Financial Nexus</strong> 3D visualization of financial health and spending</div>
+          </div>
+          <div class="feature-card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+            <div><strong>Budget Ports</strong> Dynamic budgets, AI allocation suggestions, spending forecasts</div>
+          </div>
+          <div class="feature-card">
+            <span class="icon"><svg class="icon-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h4"/></svg></span>
+            <div><strong>AI Receipt Scanner</strong> DocTR OCR extracts merchant, total, line items from photos</div>
+          </div>
+          <div class="feature-card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <div><strong>Predictive Analytics</strong> Logic-based spending forecast, goal prediction, anomaly detection</div>
+          </div>
+          <div class="feature-card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <div><strong>Time Machine</strong> Simulate future financial states from current trends</div>
+          </div>
+          <div class="feature-card">
+            <span class="icon"><svg class="icon-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2 7 4 4 0 0 0 5.735 4 4 4 0 0 0 5.735-4 4 4 0 0 0-2-7A3 3 0 0 0 12 5z"/><path d="M12 12v3"/><path d="M12 19a2 2 0 0 1 2 2"/></svg></span>
+            <div><strong>AI Companion</strong> Chat interface for personalized financial advice</div>
+          </div>
+          <div class="feature-card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+            <div><strong>Reports</strong> Charts, category analytics, cash flow, dynamic insights</div>
+          </div>
+          <div class="feature-card">
+            <span class="icon"><svg class="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+            <div><strong>Gamification</strong> Achievements, leaderboard</div>
+          </div>
+          <div class="feature-card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <div><strong>Extended Modules</strong> Bill splitting, savings vault, family finance, investment tracking</div>
+          </div>
+          <div class="feature-card">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span>
+            <div><strong>Transactions</strong> Add, edit, categorize; receipt attachment; recurring detection</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section col-2">
+        <h2>System Architecture</h2>
+        <div class="arch-flow">
+          <div class="arch-node">
+            <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
+            <strong>Frontend</strong>
+            <span>React, Vite, Tailwind, Shadcn</span>
+          </div>
+          <span class="arch-arrow">→</span>
+          <div class="arch-node">
+            <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></div>
+            <strong>Backend-AI</strong>
+            <span>Flask, receipt parsing</span>
+          </div>
+          <span class="arch-arrow">→</span>
+          <div class="arch-node">
+            <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z"/></svg></div>
+            <strong>DocTR API</strong>
+            <span>OCR / KIE</span>
+          </div>
+          <span class="arch-arrow">→</span>
+          <div class="arch-node">
+            <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/><path d="M12 6v6l4 2"/></svg></div>
+            <strong>Supabase</strong>
+            <span>Auth, DB, storage</span>
+          </div>
+        </div>
+        <div class="dashboard-mockup">
+          <div class="mockup-header">
+            <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+          </div>
+          <div class="mockup-grid">
+            <div class="mockup-block tall"></div>
+            <div class="mockup-block"></div>
+            <div class="mockup-block"></div>
+            <div class="mockup-block wide"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Col 3 -->
+      <section class="section">
+        <h2>SDGs & NDP IV</h2>
+        <div class="sdg-row">
+          <div class="sdg-badge"><span class="num">1</span> No Poverty — Financial stability</div>
+          <div class="sdg-badge"><span class="num">4</span> Quality Education — Financial literacy</div>
+          <div class="sdg-badge"><span class="num">8</span> Decent Work — Smart money habits</div>
+        </div>
+        <p style="margin-top:0.8rem;"><strong class="highlight">NDP IV:</strong> Digital Economy Program & Human Capital Development.</p>
+      </section>
+
+      <section class="section">
+        <h2>Results</h2>
+        <p><strong class="highlight">Delivered:</strong> Full web app with dashboard, transactions, budget ports, goals, AI companion, reports, achievements, leaderboard. DocTR-based receipt scanner; logic-based anomaly detection and predictive forecasting; Time Machine simulator; gamification.</p>
+      </section>
+
+      <section class="section">
+        <h2>Future Works</h2>
+        <ul>
+          <li>Mobile money API integration for automatic transaction syncing</li>
+          <li>ML-based transaction categorizers and per-user anomaly model (UGX)</li>
+          <li>Reinforcement learning for adaptive budgeting</li>
+          <li>Beta testing with UCU students; cross-university deployment</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>References</h2>
+        <p>B. Klimova et al., “Ethical issues of AI-driven mobile apps for education,” Frontiers in Public Health, 2023.</p>
+        <p>S. Ahmed et al., “AI and ML in Finance: A Bibliometric Review,” Research in International Business and Finance, 2022.</p>
+        <p>K. Sayari et al., “AI/ML adoption in the financial sector: a holistic review,” IAES IJAI, 14(1):19–31, 2025.</p>
+      </section>
+
+      <section class="section">
+        <h2>Conclusion</h2>
+        <p>UniGuard Wallet delivers a working solution to financial struggles faced by university students. The implemented system combines smart budgeting, AI receipt scanning, predictive analytics, and gamified learning—equipping users with skills for confident money management and lasting financial stability.</p>
+      </section>
+
+      <section class="section col-3">
+        <h2>Authors</h2>
+        <div class="authors">
+          <span class="author">Mukama Joseph — S23B23/036, 0762916855</span>
+          <span class="author">Odongkara Oscar — S23B23/085, 0771301999</span>
+          <span class="author">Namaganda Wakabi Precious — S23B23/092, 0756989388</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      UniGuard Wallet / FinnNexus AI — Smart Personal Finance Management System
+    </footer>
+  </div>
+  <p class="print-hint">Print (Ctrl+P) → Save as PDF. Set paper to A0, orientation to Landscape.</p>
+  <style>
+    .print-hint { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: #ffffff; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.9rem; color: var(--text-muted); border: 2px solid var(--accent); z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    @media print { .print-hint { display: none !important; } }
+  </style>
+</body>
+</html>
